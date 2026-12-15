@@ -1,0 +1,230 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>CloudEagle US Account Radar · Senior AE</title>
+<meta name="description" content="Account radar ranking US software companies for CloudEagle's SaaS spend and access governance platform.">
+<meta name="claude:search" content="A dark sales intelligence console ranking 11 US software companies for a SaaS management and spend optimization vendor, using new-CFO, new-CIO and merger signals, with weight sliders, a dated signal feed, a play heatmap, buying committees, a three-touch opener, references and a 90-day plan.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#0a0e1a;--side:#0d1222;--panel:#121a2e;--panel2:#18223a;--line:#22304d;--ink:#e8edf7;--mute:#8b97b3;--dim:#5d6a87;--acc:#ff7a59;--acc2:#2dd4bf;--blue:#5b8cff;--warn:#fbbf24;--good:#34d399}
+*{box-sizing:border-box;min-width:0}html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font:14px/1.5 Inter,system-ui,sans-serif;display:grid;grid-template-columns:220px 1fr;min-height:100vh}
+a{color:var(--acc2);text-decoration:none}a:hover{text-decoration:underline}
+.mono{font-family:"JetBrains Mono",ui-monospace,monospace}
+aside{background:var(--side);border-right:1px solid var(--line);padding:18px 14px;position:sticky;top:0;height:100vh;display:flex;flex-direction:column;gap:4px}
+.logo{display:flex;align-items:center;gap:10px;font-weight:700;font-size:15px;margin:0 6px 18px}
+.logo i{width:28px;height:28px;border-radius:8px;background:linear-gradient(135deg,var(--acc),#ffb27a);display:grid;place-items:center;font-style:normal;color:#1a0d08;font-size:14px}
+aside a.nav{color:var(--mute);padding:8px 10px;border-radius:8px;display:flex;justify-content:space-between;font-weight:500}
+aside a.nav:hover,aside a.nav.on{background:var(--panel);color:var(--ink);text-decoration:none}
+aside a.nav span{font-size:11px;background:var(--panel2);padding:1px 7px;border-radius:99px;color:var(--mute)}
+aside .foot{margin-top:auto;font-size:11px;color:var(--dim);padding:0 6px;line-height:1.45}
+main{padding:0 28px 60px}
+.top{display:flex;align-items:center;gap:14px;padding:16px 0;border-bottom:1px solid var(--line);position:sticky;top:0;background:var(--bg);z-index:5;flex-wrap:wrap}
+.top h1{font-size:17px;margin:0;font-weight:600}.top .crumb{color:var(--dim);font-weight:500}
+.pill{font-size:11px;padding:3px 9px;border-radius:99px;border:1px solid var(--line);color:var(--mute);white-space:nowrap}
+.pill.live{border-color:#1f5f52;color:var(--acc2)}.pill.live:before{content:"";display:inline-block;width:6px;height:6px;border-radius:50%;background:var(--acc2);margin-right:6px;box-shadow:0 0 8px var(--acc2)}
+.top .sp{flex:1}
+.btn{background:var(--panel2);border:1px solid var(--line);color:var(--ink);padding:7px 12px;border-radius:8px;font:inherit;font-weight:500;cursor:pointer}
+.btn.pri{background:var(--acc);border-color:var(--acc);color:#1a0d08}
+.brief{margin:22px 0 6px;display:grid;grid-template-columns:1.4fr 1fr;gap:16px}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:16px}
+.brief h2{margin:0 0 6px;font-size:20px;letter-spacing:-.01em}.brief p{margin:0;color:var(--mute)}
+.brief b{color:var(--ink)}
+.kpis{display:grid;grid-template-columns:repeat(5,1fr);gap:12px;margin:16px 0}
+.kpi .v{font-size:26px;font-weight:700;letter-spacing:-.02em}.kpi .l{color:var(--mute);font-size:12px}
+.kpi .d{font-size:11px;color:var(--good);margin-top:2px}
+section{margin-top:26px}section>h3{font-size:13px;text-transform:uppercase;letter-spacing:.08em;color:var(--mute);margin:0 0 10px;font-weight:600;display:flex;align-items:center;gap:10px}
+.grid2{display:grid;grid-template-columns:1fr 340px;gap:16px}
+.toolbar{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:10px}
+select,input[type=search]{background:var(--panel);border:1px solid var(--line);color:var(--ink);padding:7px 10px;border-radius:8px;font:inherit}
+table{width:100%;border-collapse:collapse}
+th{font-size:11px;text-transform:uppercase;letter-spacing:.06em;color:var(--dim);text-align:left;padding:9px 10px;border-bottom:1px solid var(--line);font-weight:600;cursor:pointer;user-select:none;white-space:nowrap}
+td{padding:10px;border-bottom:1px solid var(--line);vertical-align:middle}
+tbody tr{cursor:pointer}tbody tr:hover{background:var(--panel2)}
+.acct b{display:block;font-weight:600}.acct small{color:var(--dim)}
+.tier{font-size:11px;font-weight:700;padding:2px 8px;border-radius:6px}
+.t1{background:#3a1d16;color:var(--acc)}.t2{background:#13302c;color:var(--acc2)}.t3{background:#1b2440;color:var(--blue)}
+.bar{height:6px;border-radius:4px;background:var(--panel2);overflow:hidden;width:90px;display:inline-block;vertical-align:middle;margin-right:8px}
+.bar i{display:block;height:100%;background:linear-gradient(90deg,var(--acc),#ffb27a)}
+.bar.t i{background:linear-gradient(90deg,var(--blue),var(--acc2))}
+.score{font-weight:700;font-size:15px}
+.chip{display:inline-block;font-size:11px;padding:2px 8px;border-radius:99px;background:var(--panel2);color:var(--mute);margin:1px 3px 1px 0;white-space:nowrap}
+.chip.hot{background:#3a1d16;color:var(--acc)}
+.w label{display:grid;grid-template-columns:1fr 40px;font-size:12px;color:var(--mute);margin:8px 0 2px}
+.w input{width:100%;accent-color:var(--acc)}
+.w small{color:var(--dim);display:block;font-size:11px;margin-top:8px}
+.feed .it{padding:10px 0;border-bottom:1px solid var(--line);display:grid;grid-template-columns:78px 1fr;gap:10px}
+.feed .it:last-child{border:0}.feed .dt{color:var(--dim);font-size:11px}
+.feed .ty{font-size:10px;text-transform:uppercase;letter-spacing:.06em;color:var(--warn)}
+.feed .hl{font-weight:500}.feed .src{color:var(--dim);font-size:11px}
+.heat{display:grid;gap:3px}.heat div{padding:8px;border-radius:6px;font-size:12px;text-align:center}
+.heat .h{background:none;color:var(--dim);font-size:11px;text-align:left}
+.drawer{position:fixed;top:0;right:0;height:100vh;width:min(560px,100vw);background:var(--side);border-left:1px solid var(--line);transform:translateX(100%);transition:transform .25s;z-index:20;overflow:auto;padding:22px}
+.drawer.open{transform:none;box-shadow:-30px 0 60px #0008}
+.drawer h2{margin:6px 0 4px;font-size:19px}.drawer h4{font-size:11px;text-transform:uppercase;letter-spacing:.07em;color:var(--dim);margin:20px 0 6px}
+.drawer p{margin:0;color:#c9d2e6}.drawer ul,.drawer ol{margin:0;padding-left:18px;color:#c9d2e6}.drawer li{margin:4px 0}
+.fx{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:10px}.fx div{background:var(--panel);border:1px solid var(--line);border-radius:8px;padding:8px}
+.fx b{display:block;font-size:16px}.fx span{font-size:11px;color:var(--dim)}
+.x{float:right}
+.plan{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}.plan h4{margin:0 0 6px}.plan ul{margin:0;padding-left:18px;color:var(--mute)}.plan li{margin:4px 0}
+.note{color:var(--dim);font-size:12px;margin-top:30px}
+@media(max-width:1100px){.grid2,.brief{grid-template-columns:1fr}.kpis{grid-template-columns:repeat(2,1fr)}.plan{grid-template-columns:1fr}}
+@media(max-width:760px){body{grid-template-columns:1fr}aside{display:none}main{padding:0 14px 40px}.hide-m{display:none}}
+</style>
+</head>
+<body>
+<aside>
+  <div class="logo"><i>C</i>US Account Radar</div>
+  <a class="nav on" href="#accounts">Accounts <span id="nA"></span></a>
+  <a class="nav" href="#signals">Signals <span id="nS"></span></a>
+  <a class="nav" href="#heat">Market map</a>
+  <a class="nav" href="#partners">Partners <span id="nP"></span></a>
+  <a class="nav" href="#plan">90-day plan</a>
+  <a class="nav" href="#method">Method</a>
+  <div class="foot">Built for CloudEagle's US sales team by Chirag Kode.<br>Public sources only. Data refresh: <span id="built"></span></div>
+</aside>
+<main>
+  <div class="top">
+    <h1><span class="crumb">CloudEagle /</span> US mid-market and enterprise</h1>
+    <span class="pill live">Signals refreshed <span id="built2"></span></span>
+    <span class="pill">Prepared for the CloudEagle sales team</span>
+    <span class="sp"></span>
+    <button class="btn" id="csv">Export CSV</button>
+    <button class="btn pri" onclick="openAcc(0)">Open top account</button>
+  </div>
+
+  <div class="brief">
+    <div class="card">
+      <h2>Where CloudEagle's next US deals are</h2>
+      <p>SaaS spend gets cut when someone new owns the budget or two companies become one. This radar tracks exactly those moments: new CFOs and CIOs in their first year, and mergers that left two app stacks behind. It ranks 11 US software companies by <b>fit</b> with CloudEagle and <b>timing</b> from dated announcements, and pairs each with the CloudEagle customer that looks most like it.</p>
+    </div>
+    <div class="card">
+      <h2 style="font-size:15px">This week's call</h2>
+      <p id="call"></p>
+    </div>
+  </div>
+
+  <div class="kpis" id="kpis"></div>
+
+  <section id="accounts">
+    <h3>Ranked accounts</h3>
+    <div class="grid2">
+      <div class="card" style="padding:12px 12px 4px">
+        <div class="toolbar">
+          <input type="search" id="q" placeholder="Search account, play, module">
+          <select id="fm"><option value="">All markets</option></select>
+          <select id="fp"><option value="">All entry plays</option></select>
+          <select id="ft"><option value="">All tiers</option><option>Tier 1</option><option>Tier 2</option><option>Tier 3</option></select>
+        </div>
+        <div style="overflow-x:auto"><table>
+          <thead><tr><th data-k="rank">#</th><th data-k="name">Account</th><th data-k="tier">Tier</th><th data-k="fit">Fit</th><th data-k="timing" class="hide-m">Timing</th><th data-k="score">Priority</th><th class="hide-m">Lead module</th></tr></thead>
+          <tbody id="tb"></tbody>
+        </table></div>
+      </div>
+      <div style="display:grid;gap:16px;align-content:start">
+        <div class="card w">
+          <h3 style="margin:0;font-size:13px;color:var(--mute);text-transform:uppercase;letter-spacing:.08em">Scoring weights</h3>
+          <div id="ws"></div>
+          <small>Drag to re-rank live. Each factor is scored 0 to 5 per account; priority is the weighted share of the maximum.</small>
+        </div>
+        <div class="card feed" id="signals">
+          <h3 style="margin:0 0 4px;font-size:13px;color:var(--mute);text-transform:uppercase;letter-spacing:.08em">Signal feed</h3>
+          <div id="feed"></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="heat">
+    <h3>Play map: accounts by HQ and entry play</h3>
+    <div class="card" style="overflow-x:auto"><div class="heat" id="hm"></div></div>
+  </section>
+
+  <section id="partners">
+    <h3>References and channels</h3>
+    <div class="card"><table><thead><tr><th>Partner</th><th>Type</th><th>Why it matters</th></tr></thead><tbody id="pt"></tbody></table></div>
+  </section>
+
+  <section id="plan">
+    <h3>90-day plan for the SDR seat</h3>
+    <div class="plan">
+      <div class="card"><h4>Days 1 to 30: fresh seats</h4><ul><li>HubSpot: reach the new EVP finance before the Feb 11 CFO start.</li><li>Acumatica and Progress: lead with shadow-AI discovery for the new CIOs.</li><li>Firstup and Tessitura: one decision maker owns both budget and IT.</li><li>Map buying committees for all Tier 1 accounts.</li></ul></div><div class="card"><h4>Days 31 to 60: mergers</h4><ul><li>Clari + Salesloft: duplicate-app report against the unified operating model.</li><li>Verint + Calabrio and Momentive + Personify: license reclaim across two stacks.</li><li>Approach Thoma Bravo and Vista operating partners for portfolio-wide pilots.</li></ul></div><div class="card"><h4>Days 61 to 90: pipeline</h4><ul><li>Target 15 qualified meetings and 4 paid pilots.</li><li>Run every deal past AWS Marketplace to skip vendor review.</li><li>Add new CFO and CIO hires to the radar each week.</li></ul></div>
+    </div>
+  </section>
+
+  <section id="method">
+    <h3>Method</h3>
+    <div class="card" style="color:var(--mute)">
+      <p style="margin:0 0 8px"><b style="color:var(--ink)">Fit</b> comes from CloudEagle's buyers and customers: how many SaaS apps a company likely runs, a merger or consolidation, a new finance or IT owner, how closely it resembles a named CloudEagle customer, and likely deal size.</p><p style="margin:0 0 8px"><b style="color:var(--ink)">Timing</b> comes from dated press releases and trade news on CFO and CIO hires and mergers. Each one links to its source.</p><p style="margin:0">References named are CloudEagle's public customers from cloudeagle.ai. No savings figures are claimed here.</p>
+    </div>
+  </section>
+  <p class="note">An independent working sample by Chirag Kode for the Senior Account Executive role. Not an official CloudEagle document. Built from public sources; verify each signal before outreach.</p>
+</main>
+
+<div class="drawer" id="dr"></div>
+
+<script>
+const D={"accounts": [{"name": "HubSpot: re-founding and new finance chief", "group": "Public SaaS", "market": "Cambridge, MA", "play": "Enterprise reset", "modules": "SaaS spend baseline, License reclaim, Renewal calendar", "why": "HubSpot called its Nov 12 leadership change a re-founding under AI pressure, and Karen Burgess joined Nov 30 as EVP finance ahead of becoming CFO. A new finance chief in a cost reset wants a full view of software spend in the first 90 days.", "timing": 5, "reference": "Asana, RingCentral", "personas": ["EVP Finance / incoming CFO", "CIO", "VP Procurement"], "signals": [{"account": "HubSpot", "date": "2026-11-12", "headline": "HubSpot names Brian Halligan CEO again and Karen Burgess incoming CFO in a 're-founding'", "source": "cfodive.com", "url": "https://www.cfodive.com/news/hubspot-names-new-ceo-cfo-company-re-founding/874544/", "type": "Leadership change"}], "resort": 5, "ai": 3, "link": 5, "hub": 4, "chain": 5}, {"name": "Clari + Salesloft: one operating model", "group": "Merged revenue-tech", "market": "US", "play": "Post-merger consolidation", "modules": "Duplicate app discovery, License reclaim, Renewal calendar", "why": "Clari and Salesloft merged in Dec 2025 and new CFO Rick Hasselman's focus is a unified operating model. Two companies mean two of most tools, and every overlap is a renewal to cut.", "timing": 4, "reference": "RingCentral, Asana", "personas": ["CFO / VP Finance (integration owner)", "CIO / VP IT", "Head of Procurement"], "signals": [{"account": "Clari + Salesloft", "date": "2026-04-02", "headline": "Clari + Salesloft names Rick Hasselman CFO to finish a unified operating model", "source": "salesloft.com", "url": "https://www.salesloft.com/company/newsroom/clari-salesloft-rick-hasselman-cfo-appointment", "type": "Post-merger"}], "resort": 5, "ai": 5, "link": 4, "hub": 5, "chain": 4}, {"name": "Acumatica: new CIO", "group": "Vista-owned cloud ERP", "market": "Kirkland, WA", "play": "New IT leader", "modules": "Shadow AI discovery, Access reviews, SaaS spend baseline", "why": "Jason James joined as CIO in Oct 2026 to put AI to work with security at the core, under Vista ownership. A new CIO with an AI mandate needs to know which AI tools staff already use, which is CloudEagle's shadow-AI view.", "timing": 5, "reference": "Automation Anywhere", "personas": ["CIO (new in seat)", "Director of IT Operations / IT Asset Management", "CISO (access reviews)"], "signals": [{"account": "Acumatica", "date": "2026-10-14", "headline": "Acumatica names Jason James CIO to put AI to work with security at the core", "source": "erp.today", "url": "https://erp.today/acumatica-names-jason-james-cio-as-ai-expansion-and-global-growth-advance/", "type": "New CIO"}], "resort": 4, "ai": 3, "link": 5, "hub": 4, "chain": 3}, {"name": "Firstup: new CFO who owns IT", "group": "Employee comms SaaS", "market": "San Francisco, CA", "play": "New CFO who owns IT", "modules": "SaaS spend baseline, Renewal calendar, Access reviews", "why": "Ian Winkler joined in Oct 2026 as CFO and runs finance, legal and IT, with a brief to use more AI in back-office work. When one person owns the budget and the systems, the deal has one decision maker.", "timing": 5, "reference": "Treasure Data, Printify", "personas": ["CFO (also owns IT)", "Director of IT", "FP&amp;A lead"], "signals": [{"account": "Firstup", "date": "2026-10-20", "headline": "Firstup names Ian Winkler CFO over finance, legal and IT", "source": "pulse2.com", "url": "https://pulse2.com/firstup-names-ian-winkler-as-chief-financial-officer-to-support-ai-driven-growth/", "type": "New CFO"}], "resort": 4, "ai": 2, "link": 5, "hub": 4, "chain": 3}, {"name": "Tessitura: new CFAO, tech under one leader", "group": "Arts and culture software", "market": "US", "play": "New finance leader", "modules": "SaaS spend baseline, Vendor renewals, Access reviews", "why": "Matt McIntire took a new chief financial and administrative officer role in Sep 2026, and on Nov 23 engineering and cloud services moved under one leader. Both moves are a consolidation, and software spend is next on that list.", "timing": 5, "reference": "JoVE, Printify", "personas": ["CFO / CFAO (new in seat)", "VP IT", "Procurement / Vendor management"], "signals": [{"account": "Tessitura", "date": "2026-11-23", "headline": "Tessitura names a new finance chief and puts engineering and cloud under one leader", "source": "dealroom.co", "url": "https://dealroom.co/news/175083-tessitura-names-new-finance-chief-consolidates-tech-leadership/", "type": "Consolidation"}], "resort": 3, "ai": 4, "link": 5, "hub": 3, "chain": 2}, {"name": "Progress Software: new CIO with AI governance", "group": "Public software", "market": "Burlington, MA", "play": "New IT leader", "modules": "Shadow AI discovery, Access reviews, SaaS spend baseline", "why": "Bridget Collins joined as CIO in Aug 2026, reporting to the CEO, to run IT, security and AI governance. Governing AI use starts with finding every AI app employees signed up for.", "timing": 4, "reference": "Automation Anywhere, ArmorCode", "personas": ["CIO (new in seat)", "Director of IT Operations / IT Asset Management", "CISO (access reviews)"], "signals": [{"account": "Progress Software", "date": "2026-08-18", "headline": "Progress Software appoints Bridget Collins CIO to lead IT, security and AI governance", "source": "finviz.com", "url": "https://finviz.com/news/383238/progress-software-appoints-bridget-collins-as-chief-information-officer", "type": "New CIO"}], "resort": 5, "ai": 3, "link": 5, "hub": 4, "chain": 5}, {"name": "Verint + Calabrio: Thoma Bravo merger", "group": "PE-owned CX software", "market": "US", "play": "Post-merger consolidation", "modules": "Duplicate app discovery, License reclaim, Vendor renewals", "why": "Thoma Bravo closed Verint in Nov 2025 and is merging it with Calabrio. PE owners push cost out after a merger, and two app stacks are the fastest place to find it.", "timing": 3, "reference": "RingCentral", "personas": ["CFO / VP Finance (integration owner)", "CIO / VP IT", "Head of Procurement"], "signals": [{"account": "Verint + Calabrio", "date": "2025-12-09", "headline": "Thoma Bravo closes Verint and plans to merge it with Calabrio", "source": "cxm.world", "url": "https://cxm.world/?p=137748", "type": "Post-merger"}], "resort": 5, "ai": 5, "link": 4, "hub": 4, "chain": 5}, {"name": "Xactly: new CFO", "group": "Revenue-tech SaaS", "market": "Los Gatos, CA", "play": "New finance leader", "modules": "SaaS spend baseline, Renewal calendar", "why": "Adriana Carpenter became CFO in Jul 2026 with growth and AI investment on her plate. Funding AI usually means trimming other software, and a spend baseline shows where.", "timing": 4, "reference": "RingCentral, Asana", "personas": ["CFO / CFAO (new in seat)", "VP IT", "Procurement / Vendor management"], "signals": [{"account": "Xactly", "date": "2026-07-14", "headline": "Xactly appoints Adriana Carpenter CFO", "source": "customerthink.com", "url": "https://customerthink.com/?p=1082320", "type": "New CFO"}], "resort": 4, "ai": 2, "link": 5, "hub": 4, "chain": 3}, {"name": "Momentive Software + Personify", "group": "Association software", "market": "St. Petersburg, FL", "play": "Post-merger consolidation", "modules": "Duplicate app discovery, License reclaim", "why": "Momentive bought Personify and made Personify's CFO, Summit Roshan, its CFO in Jan 2026 to merge the two. Integration finance leaders own the overlap list.", "timing": 3, "reference": "Printify", "personas": ["CFO / VP Finance (integration owner)", "CIO / VP IT", "Head of Procurement"], "signals": [{"account": "Momentive Software", "date": "2026-01-12", "headline": "Momentive Software names Personify's Summit Roshan CFO after the acquisition", "source": "momentivesoftware.com", "url": "https://momentivesoftware.com/press-releases/momentive-software-appoints-cfo-chro/", "type": "Post-merger"}], "resort": 4, "ai": 5, "link": 4, "hub": 3, "chain": 3}, {"name": "OutSystems: new CFO", "group": "Low-code platform", "market": "Boston, MA", "play": "New finance leader", "modules": "SaaS spend baseline, Renewal calendar", "why": "Fay Sien Goon joined as CFO in Jan 2026. Nearly a year in, she owns a full budget cycle, and the 2027 renewals are coming up.", "timing": 2, "reference": "Automation Anywhere", "personas": ["CFO / CFAO (new in seat)", "VP IT", "Procurement / Vendor management"], "signals": [{"account": "OutSystems", "date": "2026-01-09", "headline": "OutSystems appoints Fay Sien Goon CFO", "source": "businesswire.com", "url": "https://secure.businesswire.com/news/home/20260109113633/en/OutSystems-Welcomes-SaaS-Veteran-Fay-Sien-Goon-as-Chief-Financial-Officer", "type": "New CFO"}], "resort": 4, "ai": 2, "link": 4, "hub": 4, "chain": 4}, {"name": "Pipedrive: new CFO", "group": "CRM SaaS", "market": "New York, NY", "play": "New finance leader", "modules": "SaaS spend baseline, License reclaim", "why": "Regi Vengalil became CFO in Dec 2025 to fund Pipedrive's AI push. A year in, the first renewal cycle under the new CFO is now.", "timing": 2, "reference": "Asana", "personas": ["CFO / CFAO (new in seat)", "VP IT", "Procurement / Vendor management"], "signals": [{"account": "Pipedrive", "date": "2025-12-02", "headline": "Pipedrive appoints Regi Vengalil CFO", "source": "pipedrive.com", "url": "https://www.pipedrive.com/en/newsroom/pipedrive-appoints-regi-vengalil-as-cfo-to-drive-next-stage-of-ai-native-growth", "type": "New CFO"}], "resort": 4, "ai": 2, "link": 4, "hub": 4, "chain": 3}], "partners": [{"name": "RingCentral", "type": "Reference", "why": "Public CloudEagle customer; its Chief Security and Trust Officer is quoted on cloudeagle.ai. The reference for revenue-tech and comms accounts."}, {"name": "Automation Anywhere", "type": "Reference", "why": "Public CloudEagle customer. The reference for new CIOs who want AI governance."}, {"name": "Asana and Treasure Data", "type": "Reference", "why": "Public CloudEagle customers; Treasure Data's CTO is quoted. Peer proof for mid-market SaaS finance teams."}, {"name": "Thoma Bravo and Vista operating partners", "type": "Channel", "why": "Two of the accounts here are PE-owned. Operating partners run cost programs across whole portfolios, so one yes can open several companies."}, {"name": "AWS Marketplace", "type": "Procurement", "why": "CloudEagle is listed there. Buyers can pay from committed AWS spend, which skips a new vendor review."}], "built": "2026-12-15"};
+const F=[["resort", "SaaS sprawl", 4], ["ai", "Merger or consolidation", 5], ["link", "New finance or IT owner", 5], ["hub", "Looks like a CloudEagle customer", 3], ["chain", "Deal size", 3], ["timing", "Timing signals", 5]];
+const W={};F.forEach(f=>W[f[0]]=f[2]);
+const A=D.accounts.map((a,i)=>({...a,id:i}));
+const $=s=>document.querySelector(s);
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+const short=n=>n.split(":")[0];
+function calc(){const fitKeys=F.filter(f=>f[0]!="timing");const fw=fitKeys.reduce((s,f)=>s+W[f[0]],0)||1;const tw=F.reduce((s,f)=>s+W[f[0]],0)||1;
+ A.forEach(a=>{a.fit=Math.round(fitKeys.reduce((s,f)=>s+W[f[0]]*a[f[0]],0)/(5*fw)*100);a.score=Math.round(F.reduce((s,f)=>s+W[f[0]]*a[f[0]],0)/(5*tw)*100);});
+ const r=[...A].sort((x,y)=>y.score-x.score);r.forEach((a,i)=>{a.rank=i+1;a.tier=i<4?"Tier 1":i<8?"Tier 2":"Tier 3"});}
+let sortK="rank",sortD=1;
+function render(){calc();const q=$("#q").value.toLowerCase(),m=$("#fm").value,p=$("#fp").value,t=$("#ft").value;
+ const rows=A.filter(a=>(!q||(a.name+a.group+a.modules).toLowerCase().includes(q))&&(!m||a.market.includes(m))&&(!p||a.play==p)&&(!t||a.tier==t))
+  .sort((x,y)=>{const a=x[sortK],b=y[sortK];return (a>b?1:a<b?-1:0)*sortD*(typeof a=="number"&&sortK!="rank"?-1:1)});
+ $("#tb").innerHTML=rows.map(a=>`<tr onclick="openAcc(${a.id})"><td class="mono" style="color:var(--dim)">${a.rank}</td>
+ <td class="acct"><b>${esc(short(a.name))}</b><small>${esc(a.market)} · ${esc(a.play)}${a.signals.length?` <span class="chip hot">${a.signals.length} signal${a.signals.length>1?"s":""}</span>`:""}</small></td>
+ <td><span class="tier t${a.tier.slice(-1)}">${a.tier}</span></td>
+ <td><span class="bar"><i style="width:${a.fit}%"></i></span><span class="mono">${a.fit}</span></td>
+ <td class="hide-m"><span class="bar t"><i style="width:${a.timing*20}%"></i></span><span class="mono">${a.timing}/5</span></td>
+ <td class="score mono">${a.score}</td><td class="hide-m"><span class="chip">${esc(a.modules.split(",")[0])}</span></td></tr>`).join("")||`<tr><td colspan=7 style="color:var(--dim)">No accounts match.</td></tr>`;
+ kpis();call();}
+function kpis(){const t1=A.filter(a=>a.tier=="Tier 1").length,warm=A.filter(a=>a.play=="Post-merger consolidation").length,s=A.reduce((n,a)=>n+a.signals.length,0),mk=new Set(A.flatMap(a=>a.market.split(",").map(x=>x.trim()))).size;
+ const avg=Math.round(A.filter(a=>a.tier=="Tier 1").reduce((n,a)=>n+a.score,0)/t1);
+ $("#kpis").innerHTML=[[A.length,"Accounts ranked","US software companies"],[t1,"Tier 1 accounts",`Average priority ${avg}`],[warm,"Post-merger stacks","Clari + Salesloft, Verint + Calabrio, Momentive + Personify"],[s,"Dated buying signals","New CFOs, new CIOs, mergers"],[A.filter(a=>a.play!="Post-merger consolidation").length,"Leaders new in seat","CFOs and CIOs in their first year"]]
+ .map(k=>`<div class="card kpi"><div class="v">${k[0]}</div><div class="l">${k[1]}</div><div class="d">${k[2]}</div></div>`).join("");}
+function call(){const top=[...A].sort((x,y)=>y.score-x.score)[0];$("#call").innerHTML=`<b>${esc(short(top.name))}</b> leads at priority ${top.score}. ${top.signals[0]?esc(top.signals[0].headline)+" ("+top.signals[0].date+"). ":""}Lead with ${esc(top.modules.split(",")[0].toLowerCase())} and use ${esc(top.reference)} as the look-alike customer.`;}
+function weights(){$("#ws").innerHTML=F.map(f=>`<label>${f[1]}<span class="mono" id="v_${f[0]}" style="text-align:right">${W[f[0]]}</span></label><input type="range" min="0" max="10" value="${W[f[0]]}" oninput="W['${f[0]}']=+this.value;$('#v_${f[0]}').textContent=this.value;render()">`).join("");}
+function feed(){const all=A.flatMap(a=>a.signals.map(s=>({...s,id:a.id,acc:short(a.name)}))).sort((x,y)=>y.date.localeCompare(x.date));
+ $("#nS").textContent=all.length;
+ $("#feed").innerHTML=all.map(s=>`<div class="it"><div><div class="dt mono">${s.date}</div><div class="ty">${esc(s.type)}</div></div><div><div class="hl">${esc(s.headline)}</div><div class="src"><a href="#" onclick="openAcc(${s.id});return false">${esc(s.acc)}</a> · <a href="${esc(s.url)}" target="_blank" rel="noopener">${esc(s.source)}</a></div></div></div>`).join("");}
+function heat(){const mk=[...new Set(A.flatMap(a=>a.market.split(",").map(x=>x.trim())))].sort(),pl=[...new Set(A.map(a=>a.play))];
+ const g=$("#hm");g.style.gridTemplateColumns=`170px repeat(${pl.length},minmax(90px,1fr))`;
+ let h=`<div class="h"></div>`+pl.map(p=>`<div class="h">${esc(p)}</div>`).join("");
+ mk.forEach(m=>{h+=`<div class="h" style="color:var(--ink)">${esc(m)}</div>`+pl.map(p=>{const n=A.filter(a=>a.play==p&&a.market.includes(m)).length;return `<div style="background:${n?`rgba(255,122,89,${.15+n*.22})`:"var(--panel2)"};color:${n?"#fff":"var(--dim)"}">${n||"·"}</div>`}).join("")});g.innerHTML=h;}
+function openAcc(id){if(id===0)id=[...A].sort((x,y)=>y.score-x.score)[0].id;const a=A.find(x=>x.id==id);const mods=a.modules.split(",").map(s=>s.trim());
+ $("#dr").innerHTML=`<button class="btn x" onclick="$('#dr').classList.remove('open')">Close</button>
+ <span class="tier t${a.tier.slice(-1)}">${a.tier} · #${a.rank}</span><h2>${esc(a.name)}</h2><p style="color:var(--mute)">${esc(a.group)} · ${esc(a.market)}</p>
+ <div class="fx"><div><b class="mono">${a.score}</b><span>Priority</span></div><div><b class="mono">${a.fit}</b><span>Fit</span></div><div><b class="mono">${a.timing}/5</b><span>Timing</span></div></div>
+ <h4>Why CloudEagle fits here</h4><p>${esc(a.why)}</p>
+ <h4>Entry play</h4><p>${esc(a.play)}. Look-alike customer: <b>${esc(a.reference)}</b>.</p>
+ <h4>Modules to lead with</h4><p>${mods.map(m=>`<span class="chip">${esc(m)}</span>`).join("")}</p>
+ <h4>Buying signals</h4>${a.signals.length?`<ul>${a.signals.map(s=>`<li><span class="mono" style="color:var(--dim)">${s.date}</span> ${esc(s.headline)} (<a href="${esc(s.url)}" target="_blank" rel="noopener">${esc(s.source)}</a>)</li>`).join("")}</ul>`:`<p style="color:var(--dim)">No dated signal in the last 6 months. Worth a watch before outreach.</p>`}
+ <h4>Buying committee</h4><ul>${a.personas.map(p=>`<li>${esc(p)}</li>`).join("")}</ul>
+ <h4>Three-touch opener</h4><ol>
+ <li><b>Day 1, email to ${esc(a.personas[0].split("(")[0].trim())}:</b> ${a.signals[0]?`reference "${esc(a.signals[0].headline.split(":")[0])}" and `:""}offer a first-month baseline: every app, its owner, its renewal date and its unused seats.</li>
+ <li><b>Day 3, LinkedIn to ${esc(a.personas[1].split("(")[0].trim())}:</b> one short note on ${esc((mods[1]||mods[0]).toLowerCase())}.</li>
+ <li><b>Day 7, call:</b> offer a 20-minute look at what the baseline shows, with ${esc(a.reference.split(",")[0])} as the peer example.</li></ol>`;
+ $("#dr").classList.add("open");}
+document.querySelectorAll("th[data-k]").forEach(th=>th.onclick=()=>{const k=th.dataset.k;sortD=sortK==k?-sortD:1;sortK=k;render()});
+["#q","#fm","#fp","#ft"].forEach(s=>$(s).oninput=render);
+$("#fm").innerHTML+=[...new Set(A.flatMap(a=>a.market.split(",").map(x=>x.trim())))].sort().map(m=>`<option>${esc(m)}</option>`).join("");
+$("#fp").innerHTML+=[...new Set(A.map(a=>a.play))].map(m=>`<option>${esc(m)}</option>`).join("");
+$("#pt").innerHTML=D.partners.map(p=>`<tr><td><b>${esc(p.name)}</b></td><td><span class="chip">${esc(p.type)}</span></td><td style="color:var(--mute)">${esc(p.why)}</td></tr>`).join("");
+$("#nA").textContent=A.length;$("#nP").textContent=D.partners.length;$("#built").textContent=$("#built2").textContent=D.built;
+$("#csv").onclick=()=>{const c=[["rank","tier","account","group","market","play","fit","timing","priority","reference","lead_modules","signals"]].concat([...A].sort((x,y)=>x.rank-y.rank).map(a=>[a.rank,a.tier,a.name,a.group,a.market,a.play,a.fit,a.timing,a.score,a.reference,a.modules,a.signals.map(s=>s.date+" "+s.headline).join(" | ")]));
+ const b=new Blob([c.map(r=>r.map(v=>'"'+String(v).replace(/"/g,'""')+'"').join(",")).join("\n")],{type:"text/csv"});const l=document.createElement("a");l.href=URL.createObjectURL(b);l.download="cloudeagle-us-accounts.csv";l.click();};
+document.addEventListener("keydown",e=>{if(e.key=="Escape")$("#dr").classList.remove("open")});
+weights();feed();heat();render();
+</script>
+</body>
+</html>
